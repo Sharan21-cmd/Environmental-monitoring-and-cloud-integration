@@ -7,7 +7,7 @@
 const char* ssid = "Wokwi-GUEST";
 const char* password = "";
 
-String apiKey = "GONM6U2GGNLUU0TY";
+String apiKey = "your api key";
 const char* server = "http://api.thingspeak.com/update";
 
 #define DHTPIN 4
