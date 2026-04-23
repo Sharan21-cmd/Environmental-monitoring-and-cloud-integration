@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "author": "Uri Shaked",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 57.6, "left": 62.44, "attrs": {} },
+    { "type": "wokwi-servo", "id": "servo1", "top": -98, "left": -172.8, "attrs": {} },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr1",
+      "top": 22.4,
+      "left": -181.6,
+      "attrs": {}
+    },
+    { "type": "wokwi-dht22", "id": "dht1", "top": 153.9, "left": -149.4, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "dht1:VCC", "esp:3V3", "red", [ "v0" ] ],
+    [ "dht1:GND", "esp:GND.1", "black", [ "v0" ] ],
+    [ "esp:4", "dht1:SDA", "green", [ "h0" ] ],
+    [ "servo1:V+", "esp:5V", "green", [ "h201.6", "v297.7" ] ],
+    [ "servo1:GND", "esp:GND.1", "black", [ "h220.8", "v240" ] ],
+    [ "esp:18", "servo1:PWM", "green", [ "h9.6", "v-124.8" ] ],
+    [ "ldr1:VCC", "esp:3V3", "red", [ "h67.2", "v48" ] ],
+    [ "ldr1:GND", "esp:GND.1", "black", [ "h9.6", "v114.8" ] ],
+    [ "ldr1:DO", "esp:16", "green", [ "h192", "v-0.6" ] ]
+  ],
+  "dependencies": {}
+}
